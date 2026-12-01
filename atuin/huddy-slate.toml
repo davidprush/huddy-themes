@@ -1,0 +1,15 @@
+# HUDdy Slate for Atuin 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: copy to ~/.config/atuin/themes/huddy-slate.toml, then set [theme] name = "huddy-slate" in ~/.config/atuin/config.toml (Atuin 18.4+).
+[theme]
+name = "huddy-slate"
+
+[colors]
+AlertInfo = "#3dffa8"
+AlertWarn = "#ffb547"
+AlertError = "#ff5470"
+Annotation = "#7d93ad"
+Base = "#d9e4f1"
+Guidance = "#93a8bf"
+Important = "#78c8dc"
+Title = "#78c8dc"
+Muted = "#7d93ad"

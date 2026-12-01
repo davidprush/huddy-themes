@@ -1,0 +1,15 @@
+# HUDdy for Atuin 1.2 — HUDdy Themes 1.2, the default. MIT, David Rush.
+# Install: copy to ~/.config/atuin/themes/huddy.toml, then set [theme] name = "huddy" in ~/.config/atuin/config.toml (Atuin 18.4+).
+[theme]
+name = "huddy"
+
+[colors]
+AlertInfo = "#3dffa8"
+AlertWarn = "#ffb547"
+AlertError = "#ff5470"
+Annotation = "#7d93ad"
+Base = "#c2cfdc"
+Guidance = "#93a8bf"
+Important = "#5ee1ff"
+Title = "#5ee1ff"
+Muted = "#7d93ad"

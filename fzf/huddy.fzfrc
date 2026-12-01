@@ -1,0 +1,4 @@
+--color=fg:#c2cfdc,bg:#080e19,hl:#5ee1ff
+--color=fg+:#080e19,bg+:#5ee1ff,hl+:#080e19,gutter:#080e19
+--color=info:#93a8bf,prompt:#5ee1ff,pointer:#5ee1ff,marker:#3dffa8,spinner:#5ee1ff,header:#7d93ad
+--color=border:#275e6d,label:#5ee1ff,query:#d6e4f2,separator:#1b2e41,scrollbar:#275e6d,preview-bg:#0d192c

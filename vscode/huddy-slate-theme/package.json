@@ -1,0 +1,39 @@
+{
+  "name": "huddy-slate-theme",
+  "publisher": "davidprush",
+  "displayName": "HUDdy Slate",
+  "description": "HUDdy Slate: the quieter, steel-cyan opt-in alternate to HUDdy",
+  "version": "1.2.0",
+  "license": "MIT",
+  "author": {
+    "name": "David Rush"
+  },
+  "homepage": "https://davidprush.com",
+  "galleryBanner": {
+    "color": "#090e18",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "hud",
+    "huddy",
+    "slate",
+    "color theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "HUDdy Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/HUDdy-Slate-color-theme.json"
+      }
+    ]
+  }
+}

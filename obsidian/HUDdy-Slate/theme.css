@@ -1,0 +1,120 @@
+/* HUDdy Slate for Obsidian 1.2.0 — HUDdy Themes 1.2, an opt-in alternate. MIT, David Rush.
+   Dark only: HUDdy has no light palette, so Obsidian's own light colours are used if you switch to light mode. */
+
+.theme-dark {
+  color-scheme: dark;
+  --color-base-00: #090e18;
+  --color-base-05: #0c1422;
+  --color-base-10: #10192b;
+  --color-base-20: #16233c;
+  --color-base-25: #1a2a3d;
+  --color-base-30: #162139;
+  --color-base-35: #355866;
+  --color-base-40: #404c5c;
+  --color-base-50: #5e7084;
+  --color-base-60: #7d93ad;
+  --color-base-70: #93a8bf;
+  --color-base-100: #d9e4f1;
+
+  --color-red-rgb: 255, 84, 112;
+  --color-red: #ff5470;
+  --color-orange-rgb: 255, 181, 71;
+  --color-orange: #ffb547;
+  --color-yellow-rgb: 255, 203, 126;
+  --color-yellow: #ffcb7e;
+  --color-green-rgb: 61, 255, 168;
+  --color-green: #3dffa8;
+  --color-cyan-rgb: 120, 200, 220;
+  --color-cyan: #78c8dc;
+  --color-blue-rgb: 100, 210, 255;
+  --color-blue: #64d2ff;
+  --color-purple-rgb: 199, 146, 255;
+  --color-purple: #c792ff;
+  --color-pink-rgb: 255, 135, 155;
+  --color-pink: #ff879b;
+
+  --accent-h: 192;
+  --accent-s: 59%;
+  --accent-l: 67%;
+  --color-accent: #78c8dc;
+  --color-accent-1: #8dcfe1;
+  --color-accent-2: #a0d8e6;
+  --text-on-accent: #090e18;
+  --text-on-accent-inverted: #090e18;
+  --interactive-accent: #78c8dc;
+  --interactive-accent-hover: #a0d8e6;
+
+  --background-primary: #090e18;
+  --background-primary-alt: #10192b;
+  --background-secondary: #10192b;
+  --background-secondary-alt: #16233c;
+  --background-modifier-border: #162139;
+  --background-modifier-border-hover: #355866;
+  --background-modifier-border-focus: #78c8dc;
+  --background-modifier-hover: rgba(120, 200, 220, 0.08);
+  --background-modifier-active-hover: rgba(120, 200, 220, 0.14);
+  --background-modifier-error: #ff5470;
+  --background-modifier-success: #3dffa8;
+  --titlebar-background: #090e18;
+  --titlebar-background-focused: #10192b;
+  --tab-container-background: #090e18;
+  --ribbon-background: #090e18;
+  --divider-color: #162139;
+
+  --text-normal: #d9e4f1;
+  --text-muted: #93a8bf;
+  --text-faint: #7d93ad;
+  --text-accent: #78c8dc;
+  --text-accent-hover: #a0d8e6;
+  --text-error: #ff5470;
+  --text-success: #3dffa8;
+  --text-warning: #ffb547;
+  --text-selection: rgba(120, 200, 220, 0.22);
+  --text-highlight-bg: rgba(255, 181, 71, 0.30);
+  --text-highlight-bg-active: rgba(255, 181, 71, 0.45);
+
+  --h1-color: #78c8dc;
+  --h2-color: #64d2ff;
+  --h3-color: #3dffa8;
+  --h4-color: #ffb547;
+  --h5-color: #93a8bf;
+  --h6-color: #7d93ad;
+  --bold-color: #e2ebf6;
+  --italic-color: #d9e4f1;
+  --link-color: #78c8dc;
+  --link-color-hover: #a0d8e6;
+  --link-external-color: #64d2ff;
+  --link-unresolved-color: #ffb547;
+  --tag-color: #78c8dc;
+  --tag-background: rgba(120, 200, 220, 0.10);
+  --tag-border-color: rgba(120, 200, 220, 0.35);
+  --blockquote-border-color: #78c8dc;
+  --hr-color: #162139;
+  --checkbox-color: #78c8dc;
+  --checkbox-marker-color: #090e18;
+  --code-background: #10192b;
+  --code-normal: #d9e4f1;
+  --code-comment: #7d93ad;
+  --code-function: #64d2ff;
+  --code-keyword: #78c8dc;
+  --code-important: #ff5470;
+  --code-operator: #93a8bf;
+  --code-property: #93a8bf;
+  --code-punctuation: #93a8bf;
+  --code-string: #3dffa8;
+  --code-tag: #78c8dc;
+  --code-value: #ffb547;
+  --graph-node: #93a8bf;
+  --graph-node-focused: #78c8dc;
+  --graph-node-tag: #3dffa8;
+  --graph-node-attachment: #ffb547;
+  --graph-node-unresolved: #7d93ad;
+  --graph-line: #162139;
+  --scrollbar-thumb-bg: rgba(120, 200, 220, 0.18);
+  --scrollbar-active-thumb-bg: rgba(120, 200, 220, 0.35);
+}
+
+/* HUD touch: a thin accent line under the active tab and the focused pane header. */
+.theme-dark .workspace-tab-header.is-active { box-shadow: inset 0 -2px 0 #78c8dc; }
+.theme-dark .workspace-leaf.mod-active .view-header { border-bottom: 1px solid #355866; }
+.theme-dark .markdown-rendered h1, .theme-dark .HyperMD-header-1 { letter-spacing: 0.02em; }

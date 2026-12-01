@@ -1,0 +1,91 @@
+#HUDdy Slate theme for btop 1.2 — HUDdy Themes 1.2, an opt-in alternate. MIT, David Rush.
+
+#Main background
+theme[main_bg]="#090e18"
+
+#Main text
+theme[main_fg]="#d9e4f1"
+
+#Box titles
+theme[title]="#78c8dc"
+
+#Highlighted key letters
+theme[hi_fg]="#ffb547"
+
+#Selected process row
+theme[selected_bg]="#1a2a3d"
+
+#Selected process text
+theme[selected_fg]="#78c8dc"
+
+#Inactive / unused graph text
+theme[inactive_fg]="#404c5c"
+
+#Graph labels and dimmed text (btop)
+theme[graph_text]="#7d93ad"
+
+#Meter background (btop)
+theme[meter_bg]="#162139"
+
+#Process box mini cpu graph, misc
+theme[proc_misc]="#3dffa8"
+
+#CPU box outline
+theme[cpu_box]="#5c9aab"
+
+#Memory box outline
+theme[mem_box]="#5c9aab"
+
+#Net box outline
+theme[net_box]="#5c9aab"
+
+#Process box outline
+theme[proc_box]="#5c9aab"
+
+#Box dividers
+theme[div_line]="#355866"
+
+#Temperature graph gradient (start, mid, end)
+theme[temp_start]="#64d2ff"
+theme[temp_mid]="#ffb547"
+theme[temp_end]="#ff5470"
+
+#CPU usage graph gradient (start, mid, end)
+theme[cpu_start]="#3dffa8"
+theme[cpu_mid]="#ffb547"
+theme[cpu_end]="#ff5470"
+
+#Free memory graph gradient (start, mid, end)
+theme[free_start]="#1a6a4a"
+theme[free_mid]=""
+theme[free_end]="#3dffa8"
+
+#Cached memory graph gradient (start, mid, end)
+theme[cached_start]="#2a586d"
+theme[cached_mid]=""
+theme[cached_end]="#64d2ff"
+
+#Available memory graph gradient (start, mid, end)
+theme[available_start]="#684c23"
+theme[available_mid]=""
+theme[available_end]="#ffb547"
+
+#Used memory graph gradient (start, mid, end)
+theme[used_start]="#682533"
+theme[used_mid]=""
+theme[used_end]="#ff5470"
+
+#Download graph gradient (start, mid, end)
+theme[download_start]="#355866"
+theme[download_mid]="#78c8dc"
+theme[download_end]="#bce4ee"
+
+#Upload graph gradient (start, mid, end)
+theme[upload_start]="#1a6a4a"
+theme[upload_mid]="#3dffa8"
+theme[upload_end]="#77ffc2"
+
+#Process cpu usage graph gradient (start, mid, end)
+theme[process_start]="#3dffa8"
+theme[process_mid]="#ffb547"
+theme[process_end]="#ff5470"

@@ -1,0 +1,87 @@
+# HUDdy Slate for eza 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: copy to ~/.config/eza/theme.yml (eza 0.20+; or $EZA_CONFIG_DIR/theme.yml).
+colourful: true
+filekinds:
+  normal: {foreground: "#d9e4f1"}
+  directory: {foreground: "#78c8dc", is_bold: true}
+  symlink: {foreground: "#64d2ff"}
+  pipe: {foreground: "#c792ff"}
+  block_device: {foreground: "#ffb547", is_bold: true}
+  char_device: {foreground: "#ffb547", is_bold: true}
+  socket: {foreground: "#c792ff", is_bold: true}
+  special: {foreground: "#93a8bf"}
+  executable: {foreground: "#3dffa8", is_bold: true}
+  mount_point: {foreground: "#78c8dc", is_bold: true}
+perms:
+  user_read: {foreground: "#ffb547"}
+  user_write: {foreground: "#ff5470"}
+  user_execute_file: {foreground: "#3dffa8", is_bold: true}
+  user_execute_other: {foreground: "#3dffa8"}
+  group_read: {foreground: "#ffb547"}
+  group_write: {foreground: "#ff5470"}
+  group_execute: {foreground: "#3dffa8"}
+  other_read: {foreground: "#ffb547"}
+  other_write: {foreground: "#ff5470"}
+  other_execute: {foreground: "#3dffa8"}
+  special_user_file: {foreground: "#c792ff"}
+  special_other: {foreground: "#c792ff"}
+  attribute: {foreground: "#7d93ad"}
+size:
+  major: {foreground: "#93a8bf"}
+  minor: {foreground: "#93a8bf"}
+  number_byte: {foreground: "#d9e4f1"}
+  number_kilo: {foreground: "#d9e4f1"}
+  number_mega: {foreground: "#78c8dc"}
+  number_giga: {foreground: "#ffb547"}
+  number_huge: {foreground: "#ff5470"}
+  unit_byte: {foreground: "#7d93ad"}
+  unit_kilo: {foreground: "#7d93ad"}
+  unit_mega: {foreground: "#7d93ad"}
+  unit_giga: {foreground: "#7d93ad"}
+  unit_huge: {foreground: "#7d93ad"}
+users:
+  user_you: {foreground: "#78c8dc"}
+  user_root: {foreground: "#ff5470"}
+  user_other: {foreground: "#93a8bf"}
+  group_yours: {foreground: "#78c8dc"}
+  group_other: {foreground: "#93a8bf"}
+  group_root: {foreground: "#ff5470"}
+links:
+  normal: {foreground: "#93a8bf"}
+  multi_link_file: {foreground: "#ffb547"}
+git:
+  new: {foreground: "#3dffa8"}
+  modified: {foreground: "#ffb547"}
+  deleted: {foreground: "#ff5470"}
+  renamed: {foreground: "#64d2ff"}
+  typechange: {foreground: "#c792ff"}
+  ignored: {foreground: "#404c5c"}
+  conflicted: {foreground: "#ff5470", is_bold: true}
+git_repo:
+  branch_main: {foreground: "#3dffa8"}
+  branch_other: {foreground: "#ffb547"}
+  git_clean: {foreground: "#3dffa8"}
+  git_dirty: {foreground: "#ffb547"}
+file_type:
+  image: {foreground: "#64d2ff"}
+  video: {foreground: "#c792ff"}
+  music: {foreground: "#c792ff"}
+  lossless: {foreground: "#c792ff"}
+  crypto: {foreground: "#ff5470"}
+  document: {foreground: "#d9e4f1"}
+  compressed: {foreground: "#ffb547"}
+  temp: {foreground: "#404c5c"}
+  compiled: {foreground: "#93a8bf"}
+  build: {foreground: "#ffb547"}
+  source: {foreground: "#3dffa8"}
+punctuation: {foreground: "#7d93ad"}
+date: {foreground: "#93a8bf"}
+inode: {foreground: "#7d93ad"}
+blocks: {foreground: "#7d93ad"}
+header: {foreground: "#78c8dc"}
+octal: {foreground: "#7d93ad"}
+flags: {foreground: "#7d93ad"}
+symlink_path: {foreground: "#64d2ff"}
+control_char: {foreground: "#ff5470"}
+broken_symlink: {foreground: "#ff5470"}
+broken_path_overlay: {foreground: "#ff5470"}

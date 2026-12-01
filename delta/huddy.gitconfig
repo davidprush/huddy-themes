@@ -1,0 +1,24 @@
+# HUDdy for delta (git-delta) 1.2 — HUDdy Themes 1.2, the default. MIT, David Rush.
+# Install: copy bat/HUDdy.tmTheme into "$(bat --config-dir)/themes" and run `bat cache --build`; then add `[include] path = <this file>` and `[delta] features = huddy` to ~/.gitconfig.
+[delta "huddy"]
+    dark = true
+    syntax-theme = HUDdy
+    file-style = "#5ee1ff" bold
+    file-decoration-style = "#275e6d" ul
+    hunk-header-style = file line-number syntax
+    hunk-header-decoration-style = "#275e6d" box
+    hunk-header-file-style = "#93a8bf"
+    hunk-header-line-number-style = "#7d93ad"
+    line-numbers = true
+    line-numbers-left-style = "#275e6d"
+    line-numbers-right-style = "#275e6d"
+    line-numbers-minus-style = "#ff5470"
+    line-numbers-plus-style = "#3dffa8"
+    line-numbers-zero-style = "#7d93ad"
+    minus-style = syntax "#341b29"
+    minus-emph-style = syntax "#5e2637"
+    plus-style = syntax "#0f302d"
+    plus-emph-style = syntax "#185644"
+    zero-style = syntax
+    commit-decoration-style = "#5ee1ff" box
+    blame-palette = "#080e19 #0d192c #112138"

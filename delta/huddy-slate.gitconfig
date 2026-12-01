@@ -1,0 +1,24 @@
+# HUDdy Slate for delta (git-delta) 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: copy bat/HUDdy-Slate.tmTheme into "$(bat --config-dir)/themes" and run `bat cache --build`; then add `[include] path = <this file>` and `[delta] features = huddy-slate` to ~/.gitconfig.
+[delta "huddy-slate"]
+    dark = true
+    syntax-theme = HUDdy-Slate
+    file-style = "#78c8dc" bold
+    file-decoration-style = "#355866" ul
+    hunk-header-style = file line-number syntax
+    hunk-header-decoration-style = "#355866" box
+    hunk-header-file-style = "#93a8bf"
+    hunk-header-line-number-style = "#7d93ad"
+    line-numbers = true
+    line-numbers-left-style = "#355866"
+    line-numbers-right-style = "#355866"
+    line-numbers-minus-style = "#ff5470"
+    line-numbers-plus-style = "#3dffa8"
+    line-numbers-zero-style = "#7d93ad"
+    minus-style = syntax "#351b28"
+    minus-emph-style = syntax "#5f2637"
+    plus-style = syntax "#10302c"
+    plus-emph-style = syntax "#195643"
+    zero-style = syntax
+    commit-decoration-style = "#78c8dc" box
+    blame-palette = "#090e18 #10192b #16233c"

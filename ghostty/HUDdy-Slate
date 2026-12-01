@@ -1,0 +1,25 @@
+# HUDdy Slate for Ghostty 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: ~/.config/ghostty/themes/HUDdy-Slate, then `theme = HUDdy-Slate` in your Ghostty config.
+palette = 0=#2e3744
+palette = 1=#ff5470
+palette = 2=#3dffa8
+palette = 3=#ffb547
+palette = 4=#64d2ff
+palette = 5=#c792ff
+palette = 6=#78c8dc
+palette = 7=#93a8bf
+palette = 8=#7d93ad
+palette = 9=#ff879b
+palette = 10=#77ffc2
+palette = 11=#ffcb7e
+palette = 12=#92e0ff
+palette = 13=#d8b3ff
+palette = 14=#a0d8e6
+palette = 15=#e2ebf6
+background = #090e18
+foreground = #d9e4f1
+cursor-color = #78c8dc
+cursor-text = #090e18
+selection-background = #1a2a3d
+selection-foreground = #e2ebf6
+split-divider-color = #355866

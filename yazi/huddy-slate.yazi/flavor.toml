@@ -1,0 +1,79 @@
+# HUDdy Slate for yazi 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: copy the huddy-slate.yazi folder to ~/.config/yazi/flavors/, then set [flavor] dark = "huddy-slate" in ~/.config/yazi/theme.toml.
+
+[mgr]
+cwd = { fg = "#78c8dc" }
+hovered = { fg = "#090e18", bg = "#78c8dc" }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#ffb547", bold = true, italic = true, underline = true }
+find_position = { fg = "#c792ff", bold = true, italic = true }
+marker_copied = { fg = "#3dffa8", bg = "#3dffa8" }
+marker_cut = { fg = "#ff5470", bg = "#ff5470" }
+marker_marked = { fg = "#78c8dc", bg = "#78c8dc" }
+marker_selected = { fg = "#ffb547", bg = "#ffb547" }
+count_copied = { fg = "#090e18", bg = "#3dffa8" }
+count_cut = { fg = "#090e18", bg = "#ff5470" }
+count_selected = { fg = "#090e18", bg = "#ffb547" }
+border_symbol = "│"
+border_style = { fg = "#355866" }
+
+[tabs]
+active = { fg = "#090e18", bg = "#78c8dc", bold = true }
+inactive = { fg = "#78c8dc", bg = "#10192b" }
+
+[mode]
+normal_main = { fg = "#090e18", bg = "#78c8dc", bold = true }
+normal_alt = { fg = "#78c8dc", bg = "#10192b" }
+select_main = { fg = "#090e18", bg = "#3dffa8", bold = true }
+select_alt = { fg = "#3dffa8", bg = "#10192b" }
+unset_main = { fg = "#090e18", bg = "#c792ff", bold = true }
+unset_alt = { fg = "#c792ff", bg = "#10192b" }
+
+[status]
+perm_type = { fg = "#78c8dc" }
+perm_read = { fg = "#ffb547" }
+perm_write = { fg = "#ff5470" }
+perm_exec = { fg = "#3dffa8" }
+perm_sep = { fg = "#7d93ad" }
+progress_label = { fg = "#e2ebf6", bold = true }
+progress_normal = { fg = "#78c8dc", bg = "#10192b" }
+progress_error = { fg = "#ff5470", bg = "#10192b" }
+
+[input]
+border = { fg = "#78c8dc" }
+value = { fg = "#d9e4f1" }
+selected = { fg = "#090e18", bg = "#78c8dc" }
+
+[cmp]
+border = { fg = "#355866" }
+active = { fg = "#090e18", bg = "#78c8dc" }
+
+[tasks]
+border = { fg = "#355866" }
+hovered = { fg = "#090e18", bg = "#78c8dc" }
+
+[which]
+mask = { bg = "#10192b" }
+cand = { fg = "#78c8dc" }
+rest = { fg = "#7d93ad" }
+desc = { fg = "#93a8bf" }
+separator_style = { fg = "#162139" }
+
+[help]
+on = { fg = "#78c8dc" }
+run = { fg = "#c792ff" }
+hovered = { fg = "#090e18", bg = "#78c8dc" }
+footer = { fg = "#d9e4f1", bg = "#10192b" }
+
+[notify]
+title_info = { fg = "#3dffa8" }
+title_warn = { fg = "#ffb547" }
+title_error = { fg = "#ff5470" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#64d2ff" },
+  { mime = "{audio,video}/*", fg = "#c792ff" },
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ffb547" },
+  { mime = "application/{pdf,doc,rtf}", fg = "#3dffa8" },
+]

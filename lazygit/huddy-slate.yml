@@ -1,0 +1,18 @@
+# HUDdy Slate for lazygit 1.2 — HUDdy Themes 1.2, an opt-in alternate (HUDdy stays the default). MIT, David Rush.
+# Install: merge this gui: block into lazygit's config.yml (macOS: ~/Library/Application Support/lazygit/config.yml).
+gui:
+  theme:
+    activeBorderColor: ["#78c8dc", bold]
+    inactiveBorderColor: ["#355866"]
+    searchingActiveBorderColor: ["#ffb547", bold]
+    optionsTextColor: ["#78c8dc"]
+    selectedLineBgColor: ["#1a2a3d"]
+    inactiveViewSelectedLineBgColor: ["#16233c"]
+    cherryPickedCommitFgColor: ["#090e18"]
+    cherryPickedCommitBgColor: ["#78c8dc"]
+    markedBaseCommitFgColor: ["#090e18"]
+    markedBaseCommitBgColor: ["#ffb547"]
+    unstagedChangesColor: ["#ff5470"]
+    defaultFgColor: ["#d9e4f1"]
+  authorColors:
+    "*": "#93a8bf"
