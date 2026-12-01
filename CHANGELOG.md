@@ -1,3 +1,27 @@
+# HUDdy Themes 1.3 — Changes
+
+Completes the **HUDdy Slate** family the way HUDdy was done. **Slate stays opt-in everywhere; HUDdy stays the default.**
+Every HUDdy file is byte-identical to 1.2. Palette: Ops-Brief-S24-HUDdy-Slate.md section 2 (accent `#78c8dc`,
+background `#090e18`, body `#d9e4f1`, dark text on the accent, no `#ffffff`).
+
+- **VS Code:** `davidprush.huddy-slate-theme` 1.3.0 is now a complete, publishable extension with the same structure as
+  `davidprush.huddy-theme`: 128x128 icon `icon-huddy-slate.png`, README, CHANGELOG, MIT license (David Rush),
+  `.vscodeignore`, and the packaged `vscode/huddy-slate-theme-1.3.0.vsix` (`@vscode/vsce` 4.1.1). Selected list rows,
+  the Command Palette's focused row and menu selections now use dark `#090e18` text on the accent (1.2 used a tint).
+  Not published.
+- **Obsidian:** `obsidian/HUDdy-Slate/` 1.3.0 is installable and submission-ready: `theme.css`, `manifest.json`,
+  `versions.json`, README, LICENSE and a 512x288 `screenshot.png`. Active file, selected suggestion and menu rows use
+  dark text on the accent; callouts are flat surface panels with a hairline; the modal backdrop is the Slate glass.
+- **Ghostty:** `ghostty/HUDdy-Slate` is unchanged from 1.2 and confirmed complete (palette 0-15, background,
+  foreground, cursor colour and text, selection background and foreground, split divider).
+- **Paste blocks (one per app):** `paste-blocks/slate-ghostty.zsh`, `slate-vscode.zsh`, `slate-obsidian.zsh`. Each
+  reads `huddy-themes-1.3.zip`, checks its MANIFEST and the block's own checksums, installs only, never changes the
+  active theme, and ends in PASS or STOP with a hint. `test-slate-blocks.zsh` tests them in throwaway homes.
+- **Guide:** `HUDdy-Slate-Install-Guide.md` (install steps and the Marketplace publishing guide).
+- **Screenshots:** real Ghostty, VS Code and Obsidian screenshots of Slate in `screenshots/`.
+- **Tools:** `source/slate13.py` (palette, icon, hue guard and `#ffffff` guard), `source/blocks13.py`,
+  `source/guide13.py`.
+
 # HUDdy Themes 1.2 — Changes
 
 Additive release. **HUDdy remains the default**; nothing that 1.1 installed changes.

@@ -10,6 +10,20 @@ This is **HUDdy Themes 1.1**, a colour-only update of 1.0: lifted near-black bac
 
 The source of truth is [HUDdy Soft Contrast Spec 1.0](docs/HUDdy-Soft-Contrast-Spec-1.0.md). Tokens are listed in [PALETTE.md](PALETTE.md). The [App Design Template 1.1](docs/design-template/App-Design-Template-1.1.md) describes how HUDdy apps are laid out and themed.
 
+## New in 1.3: HUDdy Slate, complete (still opt-in)
+
+1.3 finishes HUDdy Slate for the three apps: a publishable VS Code extension **`davidprush.huddy-slate-theme` 1.3.0**
+(icon, README, CHANGELOG, MIT license, packaged `.vsix`), an installable Obsidian theme folder **HUDdy Slate** 1.3.0,
+and the confirmed-complete Ghostty theme `HUDdy-Slate`. Selected rows use dark `#090e18` text on the `#78c8dc` accent.
+**HUDdy is still the default and every HUDdy file is byte-identical to 1.2.**
+
+Install with one paste block per app: [`slate-ghostty.zsh`](paste-blocks/slate-ghostty.zsh),
+[`slate-vscode.zsh`](paste-blocks/slate-vscode.zsh), [`slate-obsidian.zsh`](paste-blocks/slate-obsidian.zsh). They read
+`~/Downloads/huddy-themes-1.3.zip` and **never change your active theme**. Full steps, and how to publish the extension
+to the Marketplace, are in [HUDdy-Slate-Install-Guide.md](HUDdy-Slate-Install-Guide.md).
+
+![HUDdy Slate in VS Code](screenshots/vscode-huddy-slate.png)
+
 ## New in 1.2: HUDdy Slate (opt-in) and seven more tools
 
 **HUDdy stays the default.** 1.2 adds **HUDdy Slate**, a calmer opt-in alternate (frame `#06090f`, panels `#090e18`,
