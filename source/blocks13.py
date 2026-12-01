@@ -124,8 +124,10 @@ GHOSTTY = r'''  echo "== Ghostty theme file"
   if [ -n "$G" ]; then
     THEMES=$("$G" +list-themes --plain 2>/dev/null || true)  # captured: grep -q in a pipe ends early, Ghostty gets SIGPIPE, pipefail stops the block
     [[ $'\n'$THEMES == *$'\n'HUDdy-Slate\ \(user\)* ]] || {{ echo "STOP: Ghostty does not list HUDdy-Slate."; echo "  Hint: check $CFG/ghostty/themes/HUDdy-Slate exists, then paste again."; exit 3; }}
+    # validate the installed file alone: a scratch XDG/HOME holds only it, so your own config is neither read nor judged
+    /bin/mkdir -p "$WORK/gx/ghostty/themes" "$WORK/gh"; /bin/cp "$CFG/ghostty/themes/HUDdy-Slate" "$WORK/gx/ghostty/themes/HUDdy-Slate"
     echo "theme = HUDdy-Slate" > "$WORK/try.conf"
-    "$G" +validate-config --config-default-files=false --config-file="$WORK/try.conf" >/dev/null 2>&1 || {{ echo "STOP: Ghostty rejects a config with theme = HUDdy-Slate."; echo "  Hint: update Ghostty (1.2 or newer) and paste again."; exit 3; }}
+    HOME="$WORK/gh" XDG_CONFIG_HOME="$WORK/gx" "$G" +validate-config --config-file="$WORK/try.conf" >/dev/null 2>&1 || {{ echo "STOP: Ghostty rejects a config with theme = HUDdy-Slate."; echo "  Hint: update Ghostty (1.2 or newer) and paste again."; exit 3; }}
     echo "Ghostty: lists HUDdy-Slate and validates 'theme = HUDdy-Slate'"
   else echo "Ghostty: not installed here; the theme file is ready for it"; fi
   echo "Your Ghostty config is unchanged (this block never edits it)."

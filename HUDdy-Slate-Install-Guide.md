@@ -29,7 +29,7 @@ Screenshots are in `screenshots/` (`ghostty-huddy-slate.png`, `vscode-huddy-slat
 
 The block installs `~/.config/ghostty/themes/HUDdy-Slate` and asks Ghostty itself to list the theme and validate a scratch config that uses it. Your Ghostty config is not edited.
 
-*Block file: `paste-blocks/slate-ghostty.zsh` (sha256 `97eb9ed0620593b9b45ef978dc8ab87d2ba31a9db5ff21a0bad6aece2ef7c0c6`).*
+*Block file: `paste-blocks/slate-ghostty.zsh` (sha256 `d2fcf4dd96e7c2613033642ffc0ffe45aa217d4a66d04883973e20c005d1258e`).*
 
 ```zsh
 # ---- HUDdy Slate for Ghostty · HUDdy Themes 1.3 (any Mac; opt-in; safe to paste again) ----
@@ -75,8 +75,10 @@ SUMS
   if [ -n "$G" ]; then
     THEMES=$("$G" +list-themes --plain 2>/dev/null || true)  # captured: grep -q in a pipe ends early, Ghostty gets SIGPIPE, pipefail stops the block
     [[ $'\n'$THEMES == *$'\n'HUDdy-Slate\ \(user\)* ]] || { echo "STOP: Ghostty does not list HUDdy-Slate."; echo "  Hint: check $CFG/ghostty/themes/HUDdy-Slate exists, then paste again."; exit 3; }
+    # validate the installed file alone: a scratch XDG/HOME holds only it, so your own config is neither read nor judged
+    /bin/mkdir -p "$WORK/gx/ghostty/themes" "$WORK/gh"; /bin/cp "$CFG/ghostty/themes/HUDdy-Slate" "$WORK/gx/ghostty/themes/HUDdy-Slate"
     echo "theme = HUDdy-Slate" > "$WORK/try.conf"
-    "$G" +validate-config --config-default-files=false --config-file="$WORK/try.conf" >/dev/null 2>&1 || { echo "STOP: Ghostty rejects a config with theme = HUDdy-Slate."; echo "  Hint: update Ghostty (1.2 or newer) and paste again."; exit 3; }
+    HOME="$WORK/gh" XDG_CONFIG_HOME="$WORK/gx" "$G" +validate-config --config-file="$WORK/try.conf" >/dev/null 2>&1 || { echo "STOP: Ghostty rejects a config with theme = HUDdy-Slate."; echo "  Hint: update Ghostty (1.2 or newer) and paste again."; exit 3; }
     echo "Ghostty: lists HUDdy-Slate and validates 'theme = HUDdy-Slate'"
   else echo "Ghostty: not installed here; the theme file is ready for it"; fi
   echo "Your Ghostty config is unchanged (this block never edits it)."
@@ -388,7 +390,7 @@ The package step lists the 8 files it includes (LICENSE, changelog, icon, packag
 | `vscode/huddy-slate-theme/package.json` | `c6148d45091302b62217839164ada3f364e18f1006c7e4d21d684d8fb570f181` |
 | `vscode/huddy-slate-theme/themes/HUDdy-Slate-color-theme.json` | `e95618443be21fe668c79b5c1e2dcc1370cb9ffd999194044249ec6c188efda7` |
 | `vscode/huddy-slate-theme/icon-huddy-slate.png` | `45bdfa55308135cb4e6183f8c2d70a74131e10cc0d8accc47b39470197c6dd57` |
-| `paste-blocks/slate-ghostty.zsh` | `97eb9ed0620593b9b45ef978dc8ab87d2ba31a9db5ff21a0bad6aece2ef7c0c6` |
+| `paste-blocks/slate-ghostty.zsh` | `d2fcf4dd96e7c2613033642ffc0ffe45aa217d4a66d04883973e20c005d1258e` |
 | `paste-blocks/slate-vscode.zsh` | `c7652c3440ac7160996f6478fcfb46aa2f4c49d28c23e169a1e89311033bee1f` |
 | `paste-blocks/slate-obsidian.zsh` | `28aee68f3746f2a0e4a74116430d74a6204f87ed4a664b377cd96e2873b2d9a5` |
 | `paste-blocks/test-slate-blocks.zsh` | `f301c57a329c5cabe483d57505af1fc4a1b6c59bef850d51315531b6441e9d8d` |
