@@ -12,4 +12,12 @@ Completes the opt-in HUDdy Slate family for VS Code, Obsidian and Ghostty. Appro
 - **Screenshots:** real Ghostty 1.4.0, VS Code 1.148.0, Obsidian 1.15.1; hue guard and #ffffff guard PASS on every Slate file and screenshot. Windows were not focused (no keyboard session): see the guide's Caveats.
 - Fix rounds: 1 of 2 (Ghostty block exit 3 on a fresh HOME).
 
+## 1.3.1 (fix round 2 of 2)
+
+- Swap STOP in all three Slate blocks: used above 0.00M (or unreadable) stops with exit 5 before the zip is opened; docked and Ollama stay report-only. The harness covers it with stubbed test copies (0.00M proceeds; 12.50M and an unreadable reading STOP with nothing installed) and runs a shipped block against the real reading.
+- Guide: global-PAT dates corrected (VS Code docs Dec 1, 2026; Azure DevOps Oct 23 update and Microsoft Learn Jan 27, 2027; token route may stop at any point; Route A first) and the Brave sign-in note.
+- HUDdy files byte-identical to 1.2; theme files and the .vsix unchanged from 1.3.0.
+- Release file: huddy-themes-1.3.1.zip (it still unzips to huddy-themes-1.3/). The blocks look for ~/Downloads/huddy-themes-1.3.zip, so save it under that name or paste with HUDDY_ZIP=~/Downloads/huddy-themes-1.3.1.zip in front.
+- Fix rounds: 2 of 2.
+
 GO

@@ -17,7 +17,7 @@ Screenshots are in `screenshots/` (`ghostty-huddy-slate.png`, `vscode-huddy-slat
 ## Before you paste
 
 - **Put `huddy-themes-1.3.zip` in `~/Downloads`.** The blocks read the themes from the zip, so they stay short. If it lives somewhere else, put `HUDDY_ZIP=/path/to/huddy-themes-1.3.zip` on the line before the block (or `export` it). You can check the zip first: `cd ~/Downloads && shasum -a 256 -c huddy-themes-1.3.zip.sha256`.
-- **Each block starts with a pre-check that only reports.** It shows whether you're docked (Thunderbolt Bridge), whether Ollama answers, and your swap. None of it stops the block; the themes don't use the network or Ollama.
+- **Each block starts with a pre-check.** Docked (Thunderbolt Bridge) and Ollama are only reported; the themes don't use the network or Ollama. **Swap must be 0.00M:** if `sysctl vm.swapusage` shows any swap in use, the block stops with `STOP: swap is in use` and a hint, before it opens the zip, and nothing changes.
 - **Two checks before anything is written.** The block unzips into a private folder under `${TMPDIR:-/tmp}`, checks every file against the zip's `MANIFEST.sha256`, then checks the files it installs against checksums written into the block itself. A damaged or edited zip stops with `STOP:` and a hint, and nothing changes. The private folder is removed when the block ends, pass or stop.
 - **Safe to paste again.** A file is only rewritten when its content would change, and it's backed up first as `<file>.huddy-backup.<time>`. A second paste prints `already current`.
 - **Your active theme never changes.** The VS Code block never edits `settings.json`, the Obsidian block checks `appearance.json` before and after (and stops if it ever changed), and the Ghostty block never edits your config.
@@ -29,19 +29,26 @@ Screenshots are in `screenshots/` (`ghostty-huddy-slate.png`, `vscode-huddy-slat
 
 The block installs `~/.config/ghostty/themes/HUDdy-Slate` and asks Ghostty itself to list the theme and validate a scratch config that uses it. Your Ghostty config is not edited.
 
-*Block file: `paste-blocks/slate-ghostty.zsh` (sha256 `d2fcf4dd96e7c2613033642ffc0ffe45aa217d4a66d04883973e20c005d1258e`).*
+*Block file: `paste-blocks/slate-ghostty.zsh` (sha256 `41ca6f8e1a5178782dce7fa394e01ed1fb1acbacd80e0049b7ac5b1fee4f8abd`).*
 
 ```zsh
 # ---- HUDdy Slate for Ghostty · HUDdy Themes 1.3 (any Mac; opt-in; safe to paste again) ----
 # Installs ~/.config/ghostty/themes/HUDdy-Slate. Your Ghostty config is never edited.
 ( set -e -o pipefail
   cd ~
-  echo "== HUDdy Slate for Ghostty · pre-check (report only)"
+  echo "== HUDdy Slate for Ghostty · pre-check (docked and Ollama: report only; swap must be 0.00M)"
   TB=$( { /sbin/ifconfig bridge0 2>/dev/null || true; } | /usr/bin/awk '/status:/ {print $2}')
   if [ "$TB" = "active" ]; then echo "docked: yes (Thunderbolt Bridge up)"; else echo "docked: no (Thunderbolt Bridge ${TB:-absent}; not needed here)"; fi
   OLL=$( /usr/bin/curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:11434/api/version || true )
   if [ "$OLL" = "200" ]; then echo "Ollama: answering (not used by themes)"; else echo "Ollama: not answering here (${OLL:-no reply}; not used by themes)"; fi
-  echo "swap: $(/usr/sbin/sysctl -n vm.swapusage)"
+  SW=$(/usr/sbin/sysctl -n vm.swapusage 2>/dev/null || true)
+  echo "swap: ${SW:-unreadable}"
+  SWU=$(print -r -- "$SW" | /usr/bin/sed -n 's/.*used = \([0-9.]*[KMGT]\).*/\1/p')
+  if [ "$SWU" != "0.00M" ]; then
+    echo "STOP: swap is in use (used = ${SWU:-unreadable}). David's rule: swap must be 0.00M before installing. Nothing changed."
+    echo "  Hint: quit heavy apps (browsers, builds, VMs) or restart the Mac until 'sysctl vm.swapusage' shows used = 0.00M, then paste again."
+    exit 5
+  fi
   ZIP="${HUDDY_ZIP:-$HOME/Downloads/huddy-themes-1.3.zip}"
   if [ ! -f "$ZIP" ]; then
     echo "STOP: $ZIP not found. Nothing changed."
@@ -107,19 +114,26 @@ SUMS
 
 The block keeps a copy of the `.vsix` in `~/.config/huddy-themes/1.3/` (that's the file you upload in Step 4), finds VS Code's `code` command (on your `PATH`, or inside `/Applications/Visual Studio Code.app`; set `CODE_BIN=` to point elsewhere), installs the extension and checks VS Code lists it. If the same version is already installed, it changes nothing.
 
-*Block file: `paste-blocks/slate-vscode.zsh` (sha256 `c7652c3440ac7160996f6478fcfb46aa2f4c49d28c23e169a1e89311033bee1f`).*
+*Block file: `paste-blocks/slate-vscode.zsh` (sha256 `06e2d2cfe8453ea811c4f5c5240e2ea9c393a73c41a0d977f67e37bc8f28ca7d`).*
 
 ```zsh
 # ---- HUDdy Slate for VS Code 1.3.0 · HUDdy Themes 1.3 (any Mac; opt-in; safe to paste again) ----
 # Installs davidprush.huddy-slate-theme 1.3.0 from the .vsix in huddy-themes-1.3.zip. It never changes your colour theme.
 ( set -e -o pipefail
   cd ~
-  echo "== HUDdy Slate for VS Code · pre-check (report only)"
+  echo "== HUDdy Slate for VS Code · pre-check (docked and Ollama: report only; swap must be 0.00M)"
   TB=$( { /sbin/ifconfig bridge0 2>/dev/null || true; } | /usr/bin/awk '/status:/ {print $2}')
   if [ "$TB" = "active" ]; then echo "docked: yes (Thunderbolt Bridge up)"; else echo "docked: no (Thunderbolt Bridge ${TB:-absent}; not needed here)"; fi
   OLL=$( /usr/bin/curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:11434/api/version || true )
   if [ "$OLL" = "200" ]; then echo "Ollama: answering (not used by themes)"; else echo "Ollama: not answering here (${OLL:-no reply}; not used by themes)"; fi
-  echo "swap: $(/usr/sbin/sysctl -n vm.swapusage)"
+  SW=$(/usr/sbin/sysctl -n vm.swapusage 2>/dev/null || true)
+  echo "swap: ${SW:-unreadable}"
+  SWU=$(print -r -- "$SW" | /usr/bin/sed -n 's/.*used = \([0-9.]*[KMGT]\).*/\1/p')
+  if [ "$SWU" != "0.00M" ]; then
+    echo "STOP: swap is in use (used = ${SWU:-unreadable}). David's rule: swap must be 0.00M before installing. Nothing changed."
+    echo "  Hint: quit heavy apps (browsers, builds, VMs) or restart the Mac until 'sysctl vm.swapusage' shows used = 0.00M, then paste again."
+    exit 5
+  fi
   ZIP="${HUDDY_ZIP:-$HOME/Downloads/huddy-themes-1.3.zip}"
   if [ ! -f "$ZIP" ]; then
     echo "STOP: $ZIP not found. Nothing changed."
@@ -189,19 +203,26 @@ SUMS
 
 The block installs the theme folder `HUDdy Slate` into one vault, or into every vault Obsidian knows if you answer `all`. It reads the vault list from Obsidian's own `obsidian.json`, or you can name the vault with `HUDDY_VAULT=/path/to/vault` (a number from the list works too). It only writes inside `.obsidian/themes/HUDdy Slate/`, and checks that `appearance.json` is byte-identical afterwards.
 
-*Block file: `paste-blocks/slate-obsidian.zsh` (sha256 `28aee68f3746f2a0e4a74116430d74a6204f87ed4a664b377cd96e2873b2d9a5`).*
+*Block file: `paste-blocks/slate-obsidian.zsh` (sha256 `e280b0352f7612e8ab9b71d18f39569d0aef9040e6a0f0828352c2cf4a436b47`).*
 
 ```zsh
 # ---- HUDdy Slate for Obsidian 1.3.0 · HUDdy Themes 1.3 (any Mac; asks which vault; opt-in; safe to paste again) ----
 # Copies the HUDdy Slate theme into <vault>/.obsidian/themes/HUDdy Slate/. appearance.json (your active theme) is never touched.
 ( set -e -o pipefail
   cd ~
-  echo "== HUDdy Slate for Obsidian · pre-check (report only)"
+  echo "== HUDdy Slate for Obsidian · pre-check (docked and Ollama: report only; swap must be 0.00M)"
   TB=$( { /sbin/ifconfig bridge0 2>/dev/null || true; } | /usr/bin/awk '/status:/ {print $2}')
   if [ "$TB" = "active" ]; then echo "docked: yes (Thunderbolt Bridge up)"; else echo "docked: no (Thunderbolt Bridge ${TB:-absent}; not needed here)"; fi
   OLL=$( /usr/bin/curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:11434/api/version || true )
   if [ "$OLL" = "200" ]; then echo "Ollama: answering (not used by themes)"; else echo "Ollama: not answering here (${OLL:-no reply}; not used by themes)"; fi
-  echo "swap: $(/usr/sbin/sysctl -n vm.swapusage)"
+  SW=$(/usr/sbin/sysctl -n vm.swapusage 2>/dev/null || true)
+  echo "swap: ${SW:-unreadable}"
+  SWU=$(print -r -- "$SW" | /usr/bin/sed -n 's/.*used = \([0-9.]*[KMGT]\).*/\1/p')
+  if [ "$SWU" != "0.00M" ]; then
+    echo "STOP: swap is in use (used = ${SWU:-unreadable}). David's rule: swap must be 0.00M before installing. Nothing changed."
+    echo "  Hint: quit heavy apps (browsers, builds, VMs) or restart the Mac until 'sysctl vm.swapusage' shows used = 0.00M, then paste again."
+    exit 5
+  fi
   ZIP="${HUDDY_ZIP:-$HOME/Downloads/huddy-themes-1.3.zip}"
   if [ ! -f "$ZIP" ]; then
     echo "STOP: $ZIP not found. Nothing changed."
@@ -287,21 +308,21 @@ The extension is built the same way as `davidprush.huddy-theme`:
 
 Its ID is **`davidprush.huddy-slate-theme`** and its display name is **HUDdy Slate**, version **1.3.0**. It is a **new extension**, separate from HUDdy, so people can install either one. This pack's file is `vscode/huddy-slate-theme-1.3.0.vsix` (12,993 bytes, sha256 `8e2b6f4533711beee84eebfdae456f0c71e079f80f064ae0aec794bf66a93853`).
 
-> **⚠ Today is the day global PATs end (Dec 1, 2026).**
+> **⚠ Microsoft is retiring global PATs.**
 >
-> Microsoft's publishing page (code.visualstudio.com/api/working-with-extensions/publishing-extension, checked today) says Azure DevOps **global Personal Access Tokens are retired on December 1, 2026**. A token for *All accessible organizations*, the kind `vsce publish` has always needed, is a global PAT. Expect the token route (Route B) to be refused from today. Use the web upload (Route A, no token) or Trusted Publishing (Route C).
+> A token for *All accessible organizations*, the kind `vsce publish` has always needed, is a global Personal Access Token, and Microsoft is retiring them. The dates differ: the VS Code publishing docs (code.visualstudio.com/api/working-with-extensions/publishing-extension) say **December 1, 2026**, while the Azure DevOps update of Oct 23 and the Microsoft Learn PAT page say **January 27, 2027**. So the token route (Route B) may stop working at any point. **Use Route A first** (web upload, no token); Trusted Publishing (Route C) is the token-free command-line option.
 
 ### Route A · Upload the .vsix on the website (recommended; no token)
 
 1. Run the Step 2 block on the Mac you'll upload from. It keeps the file at `~/.config/huddy-themes/1.3/huddy-slate-theme-1.3.0.vsix`; `open -R ~/.config/huddy-themes/1.3/huddy-slate-theme-1.3.0.vsix` shows it in Finder. Check it: `shasum -a 256 ~/.config/huddy-themes/1.3/huddy-slate-theme-1.3.0.vsix` should print `8e2b6f4533711beee84eebfdae456f0c71e079f80f064ae0aec794bf66a93853`.
-2. Open **https://marketplace.visualstudio.com/manage/publishers/davidprush** and sign in with the Microsoft account that owns the `davidprush` publisher (the one you used for HUDdy and KDE Plasma Breeze).
+2. Open **https://marketplace.visualstudio.com/manage/publishers/davidprush** in **Brave** (your browser) and sign in there with the Microsoft account that owns the `davidprush` publisher (the one you used for HUDdy and KDE Plasma Breeze).
 3. Click **+ New extension**, then **Visual Studio Code**. (This is a new extension. Don't use **Update** on the HUDdy row; that would try to replace HUDdy.)
 4. Drag in `huddy-slate-theme-1.3.0.vsix`, or click to choose it, and click **Upload**.
 5. The Marketplace checks the package. The new **HUDdy Slate** row shows "Verifying" for a few minutes, then version **1.3.0**.
 
-### Route B · `vsce` with a Personal Access Token (expected to stop working from today)
+### Route B · `vsce` with a Personal Access Token (may stop working at any point)
 
-Only try this if Microsoft still accepts your token. The token is a password: never print it, echo it, save it in a file, leave it in your shell history or paste it into a chat.
+Global PATs are being retired (Dec 1, 2026 per the VS Code docs; Jan 27, 2027 per Azure DevOps and Microsoft Learn), so this route can fail without notice; if it does, use Route A. The token is a password: never print it, echo it, save it in a file, leave it in your shell history or paste it into a chat.
 
 1. **Create the token.** At https://dev.azure.com open your organization, click the user-settings icon next to your picture, choose **Personal access tokens**, then **+ New Token**:
    - **Name:** for example `vsce HUDdy Slate`
@@ -332,11 +353,11 @@ Only try this if Microsoft still accepts your token. The token is a password: ne
 
 4. **Clean up:** `unset VSCE_PAT` (if you used `read -s`), or `npx --yes @vscode/vsce@latest logout davidprush` (if you used `login`). Revoke the token on the Personal access tokens page when you're done.
 
-### Route C · Trusted Publishing (command-line publishing after Dec 1)
+### Route C · Trusted Publishing (token-free command-line publishing)
 
 Microsoft's replacement for PATs publishes from a **GitHub Actions** workflow with no stored secret. It needs a GitHub repo that **you** create and push; I don't push to GitHub.
 
-1. On the publisher page open **Trusted Publishing**, then **Create**. Enter the repository owner `davidprush`, your repo name (for example `huddy-slate-vscode-theme`) and the workflow file name (for example `publish.yml`).
+1. On the publisher page (in Brave) open **Trusted Publishing**, then **Create**. Enter the repository owner `davidprush`, your repo name (for example `huddy-slate-vscode-theme`) and the workflow file name (for example `publish.yml`).
 2. In that workflow the job needs `permissions: id-token: write` and runs `npx @vscode/vsce publish --oidc` (add `--packagePath huddy-slate-theme-1.3.0.vsix` for a prebuilt file).
 3. For a private repo, run the workflow within 48 hours of creating the policy. The first successful run activates it.
 
@@ -390,10 +411,10 @@ The package step lists the 8 files it includes (LICENSE, changelog, icon, packag
 | `vscode/huddy-slate-theme/package.json` | `c6148d45091302b62217839164ada3f364e18f1006c7e4d21d684d8fb570f181` |
 | `vscode/huddy-slate-theme/themes/HUDdy-Slate-color-theme.json` | `e95618443be21fe668c79b5c1e2dcc1370cb9ffd999194044249ec6c188efda7` |
 | `vscode/huddy-slate-theme/icon-huddy-slate.png` | `45bdfa55308135cb4e6183f8c2d70a74131e10cc0d8accc47b39470197c6dd57` |
-| `paste-blocks/slate-ghostty.zsh` | `d2fcf4dd96e7c2613033642ffc0ffe45aa217d4a66d04883973e20c005d1258e` |
-| `paste-blocks/slate-vscode.zsh` | `c7652c3440ac7160996f6478fcfb46aa2f4c49d28c23e169a1e89311033bee1f` |
-| `paste-blocks/slate-obsidian.zsh` | `28aee68f3746f2a0e4a74116430d74a6204f87ed4a664b377cd96e2873b2d9a5` |
-| `paste-blocks/test-slate-blocks.zsh` | `f301c57a329c5cabe483d57505af1fc4a1b6c59bef850d51315531b6441e9d8d` |
+| `paste-blocks/slate-ghostty.zsh` | `41ca6f8e1a5178782dce7fa394e01ed1fb1acbacd80e0049b7ac5b1fee4f8abd` |
+| `paste-blocks/slate-vscode.zsh` | `06e2d2cfe8453ea811c4f5c5240e2ea9c393a73c41a0d977f67e37bc8f28ca7d` |
+| `paste-blocks/slate-obsidian.zsh` | `e280b0352f7612e8ab9b71d18f39569d0aef9040e6a0f0828352c2cf4a436b47` |
+| `paste-blocks/test-slate-blocks.zsh` | `eeae06d86674f69c2d2f147d5d177ccc79b94d1a47fbb0660cd977ad10377f04` |
 
 The full list for the whole pack is in `MANIFEST.sha256`. Check it with `shasum -a 256 -c MANIFEST.sha256` inside the unzipped `huddy-themes-1.3` folder.
 

@@ -2,12 +2,19 @@
 # Installs ~/.config/ghostty/themes/HUDdy-Slate. Your Ghostty config is never edited.
 ( set -e -o pipefail
   cd ~
-  echo "== HUDdy Slate for Ghostty · pre-check (report only)"
+  echo "== HUDdy Slate for Ghostty · pre-check (docked and Ollama: report only; swap must be 0.00M)"
   TB=$( { /sbin/ifconfig bridge0 2>/dev/null || true; } | /usr/bin/awk '/status:/ {print $2}')
   if [ "$TB" = "active" ]; then echo "docked: yes (Thunderbolt Bridge up)"; else echo "docked: no (Thunderbolt Bridge ${TB:-absent}; not needed here)"; fi
   OLL=$( /usr/bin/curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:11434/api/version || true )
   if [ "$OLL" = "200" ]; then echo "Ollama: answering (not used by themes)"; else echo "Ollama: not answering here (${OLL:-no reply}; not used by themes)"; fi
-  echo "swap: $(/usr/sbin/sysctl -n vm.swapusage)"
+  SW=$(/usr/sbin/sysctl -n vm.swapusage 2>/dev/null || true)
+  echo "swap: ${SW:-unreadable}"
+  SWU=$(print -r -- "$SW" | /usr/bin/sed -n 's/.*used = \([0-9.]*[KMGT]\).*/\1/p')
+  if [ "$SWU" != "0.00M" ]; then
+    echo "STOP: swap is in use (used = ${SWU:-unreadable}). David's rule: swap must be 0.00M before installing. Nothing changed."
+    echo "  Hint: quit heavy apps (browsers, builds, VMs) or restart the Mac until 'sysctl vm.swapusage' shows used = 0.00M, then paste again."
+    exit 5
+  fi
   ZIP="${HUDDY_ZIP:-$HOME/Downloads/huddy-themes-1.3.zip}"
   if [ ! -f "$ZIP" ]; then
     echo "STOP: $ZIP not found. Nothing changed."

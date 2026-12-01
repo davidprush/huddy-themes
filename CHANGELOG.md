@@ -1,3 +1,14 @@
+# HUDdy Themes 1.3.1 - Changes (fix round 2)
+
+- **Swap STOP:** the three Slate paste blocks (slate-ghostty.zsh, slate-vscode.zsh, slate-obsidian.zsh) now stop, exit 5,
+  with `STOP: swap is in use` and a hint when `sysctl vm.swapusage` shows used above 0.00M (or cannot be read), before
+  the zip is opened. Docked and Ollama stay report-only. The blocks read `/usr/sbin/sysctl` by absolute path with no
+  override; `test-slate-blocks.zsh` stubs the reading only in its own test copies and also runs a shipped block as is.
+- **Guide:** global-PAT wording corrected (Microsoft is retiring global PATs; the VS Code docs say Dec 1, 2026, the
+  Azure DevOps update of Oct 23 and the Microsoft Learn PAT page say Jan 27, 2027; the token route may stop at any
+  point; Route A, web upload with no token, first). Sign in to the Marketplace publisher page in Brave.
+- Theme files, the .vsix and every HUDdy file are unchanged (HUDdy byte-identical to 1.2).
+
 # HUDdy Themes 1.3 — Changes
 
 Completes the **HUDdy Slate** family the way HUDdy was done. **Slate stays opt-in everywhere; HUDdy stays the default.**
