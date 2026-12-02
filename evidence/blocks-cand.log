@@ -1,0 +1,68 @@
+### slate-ghostty: text rules
+PASS slate-ghostty: no desktop folder, Work-drive path or quoted .local name
+PASS slate-ghostty: zsh -n
+PASS slate-ghostty: subshell with set -e -o pipefail, cd ~ first
+PASS slate-ghostty: stages in TMPDIR
+PASS slate-ghostty: never writes an active-theme setting
+PASS slate-ghostty missing zip: STOP + hint, exit 2
+PASS slate-ghostty missing: nothing installed, staging removed
+PASS slate-ghostty not-a-zip: STOP, exit 2
+PASS slate-ghostty notzip: nothing installed, staging removed
+PASS slate-ghostty tampered zip (file changed): STOP on MANIFEST, exit 2
+PASS slate-ghostty bad1: nothing installed, staging removed
+PASS slate-ghostty tampered zip (file + MANIFEST changed): STOP on the embedded sums, exit 2
+PASS slate-ghostty bad2: nothing installed, staging removed
+### slate-obsidian: text rules
+PASS slate-obsidian: no desktop folder, Work-drive path or quoted .local name
+PASS slate-obsidian: zsh -n
+PASS slate-obsidian: subshell with set -e -o pipefail, cd ~ first
+PASS slate-obsidian: stages in TMPDIR
+PASS slate-obsidian: never writes an active-theme setting
+PASS slate-obsidian missing zip: STOP + hint, exit 2
+PASS slate-obsidian missing: nothing installed, staging removed
+PASS slate-obsidian not-a-zip: STOP, exit 2
+PASS slate-obsidian notzip: nothing installed, staging removed
+PASS slate-obsidian tampered zip (file changed): STOP on MANIFEST, exit 2
+PASS slate-obsidian bad1: nothing installed, staging removed
+PASS slate-obsidian tampered zip (file + MANIFEST changed): STOP on the embedded sums, exit 2
+PASS slate-obsidian bad2: nothing installed, staging removed
+### slate-vscode: text rules
+PASS slate-vscode: no desktop folder, Work-drive path or quoted .local name
+PASS slate-vscode: zsh -n
+PASS slate-vscode: subshell with set -e -o pipefail, cd ~ first
+PASS slate-vscode: stages in TMPDIR
+PASS slate-vscode: never writes an active-theme setting
+PASS slate-vscode missing zip: STOP + hint, exit 2
+PASS slate-vscode missing: nothing installed, staging removed
+PASS slate-vscode not-a-zip: STOP, exit 2
+PASS slate-vscode notzip: nothing installed, staging removed
+PASS slate-vscode tampered zip (file changed): STOP on MANIFEST, exit 2
+PASS slate-vscode bad1: nothing installed, staging removed
+PASS slate-vscode tampered zip (file + MANIFEST changed): STOP on the embedded sums, exit 2
+PASS slate-vscode bad2: nothing installed, staging removed
+### slate-ghostty: fresh + rerun
+PASS ghostty fresh: PASS line, pre-check printed
+PASS ghostty fresh: theme file byte-identical to the pack
+PASS ghostty: Ghostty lists and validates HUDdy-Slate (or is absent)
+PASS ghostty: config untouched (opt-in)
+PASS ghostty rerun: already current, PASS, no backup made
+PASS ghostty: staging removed
+### slate-obsidian: fresh (vault picked by number from obsidian.json) + rerun + not a vault
+PASS obsidian fresh: PASS line
+PASS obsidian fresh: theme folder = pack files
+PASS obsidian: appearance.json byte-identical (cssTheme untouched)
+PASS obsidian rerun: already current, PASS
+PASS obsidian not a vault: STOP + hint, nothing written
+PASS obsidian: staging removed
+### slate-vscode: fresh + rerun (real VS Code CLI, throwaway HOME)
+PASS vscode fresh: installed + listed, PASS line
+PASS vscode: extension folder in the throwaway HOME
+PASS vscode: kept .vsix = pack .vsix
+PASS vscode: settings.json byte-identical (colour theme untouched)
+PASS vscode rerun: already installed, nothing changed, PASS
+PASS vscode: staging removed
+PASS vscode without VS Code: STOP + hint, .vsix kept for Install from VSIX
+### pack: names
+PASS no file or folder name in the zip starts with a date
+RESULT: 59 passed, 0 failed
+exit=0

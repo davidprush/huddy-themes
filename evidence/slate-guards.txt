@@ -1,0 +1,11 @@
+PASS  ghostty/HUDdy-Slate: 20 colours, 20 in the Slate palette
+PASS  obsidian/HUDdy-Slate/theme.css: 23 colours, 19 in the Slate palette; derived: #0c1422~#0e1727 (dHue 0.2), #404c5c~#2e3744 (dHue 1.2), #5e7084~#93a8bf (dHue 0.2), #8dcfe1~#5c9aab (dHue 0.1)
+PASS  obsidian/HUDdy-Slate/manifest.json: 0 colours, 0 in the Slate palette
+PASS  vscode/huddy-slate-theme/themes/HUDdy-Slate-color-theme.json: 25 colours, 23 in the Slate palette; derived: #404c5c~#2e3744 (dHue 1.2)
+PASS  vscode/huddy-slate-theme/package.json: 1 colours, 1 in the Slate palette
+PASS  vscode/huddy-slate-theme/icon-huddy-slate.png: 128x128; top #090e18 76%, #78c8dc 6%, #162139 5%; #ffffff pixels 0; off-hue colours in the top 90%: none
+PASS  obsidian/HUDdy-Slate/screenshot.png: 512x288; top #090e18 50%, #10192c 41%, #78c8dc 1%; #ffffff pixels 0; off-hue colours in the top 90%: none
+PASS  screenshots/ghostty-huddy-slate.png: 844x462; top #090e18 85%, #070e18 7%, #7d92ad 0%; #ffffff pixels 0; off-hue colours in the top 90%: none
+PASS  screenshots/vscode-huddy-slate.png: 1440x900; top #090e18 70%, #10192c 22%, #16233d 3%; #ffffff pixels 0; off-hue colours in the top 90%: none
+PASS  screenshots/vscode-huddy-slate-palette.png: 1440x900; top #090e18 54%, #10192c 21%, #0e1628 7%; #ffffff pixels 0; off-hue colours in the top 90%: none
+PASS  screenshots/obsidian-huddy-slate.png: 1024x800; top #090e18 56%, #10192c 39%, #78c8dc 1%; #ffffff pixels 0; off-hue colours in the top 90%: none
