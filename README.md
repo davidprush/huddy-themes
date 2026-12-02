@@ -179,4 +179,4 @@ python3 source/gen.py    # from the repo root, after reading source/gen.py
 
 ## License
 
-MIT, Copyright (c) 2026 David Rush. See [LICENSE](LICENSE). Individual theme folders also include a copy of the license.
+MIT, Copyright (c) 2026 David P. Rush. See [LICENSE](LICENSE). Individual theme folders also include a copy of the license.
