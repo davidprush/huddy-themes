@@ -1,14 +1,50 @@
 # HUDdy Themes
 
-A dark heads-up-display colour scheme for Ghostty, VS Code, Obsidian, btop and bpytop. Soft-navy `#080e19` canvas, deeper navy panels, cyan `#5ee1ff` accent, and green, amber and red status colours. The same palette is used by SSHush and NuzeHub TUI.
+A dark heads-up-display colour scheme for Ghostty, VS Code, Obsidian, btop and bpytop. Soft-navy `#080e19` canvas, deeper navy panels, cyan `#5ee1ff` accent, and green, amber and red status colours. The same palette is used by SSHush and NuzeHub TUI. **HUDdy macOS** adds a matched Dark and Light pair in the macOS system colours for Ghostty and VS Code.
 
-This is **HUDdy Themes 1.1**, a colour-only update of 1.0: lifted near-black backgrounds, body text capped at `#c2cfdc`, and ink-high / selection text capped at `#d6e4f2`. Accents, status colours and hues are unchanged. There is no `#ffffff` in any theme file. Selected rows use dark text (`#080e19`) on the accent.
+This is **HUDdy Themes 1.1**, a colour-only update of 1.0: lifted near-black backgrounds, body text capped at `#c2cfdc`, and ink-high / selection text capped at `#d6e4f2`. Accents, status colours and hues are unchanged. There is no `#ffffff` in any HUDdy or HUDdy Slate file. Selected rows use dark text (`#080e19`) on the accent.
 
 ![HUDdy ANSI palette in Ghostty](screenshots/ghostty-huddy-palette.png)
 
 ![HUDdy in Visual Studio Code](screenshots/vscode-huddy.png)
 
 The source of truth is [HUDdy Soft Contrast Spec 1.0](docs/HUDdy-Soft-Contrast-Spec-1.0.md). Tokens are listed in [PALETTE.md](PALETTE.md). The [App Design Template 1.1](docs/design-template/App-Design-Template-1.1.md) describes how HUDdy apps are laid out and themed.
+
+## New in 1.4: HUDdy macOS Dark and Light
+
+A matched pair for Ghostty and VS Code in the macOS system colours, the same ones used by the native Mac apps in this family. Dark is a `#1e1e1e` window with the `#0a84ff` accent; Light is `#f5f5f7` with `#007aff`. **Both apps switch between them when macOS changes appearance.** HUDdy and HUDdy Slate are unchanged.
+
+![HUDdy macOS Dark in VS Code](screenshots/vscode-huddy-macos-dark.png)
+
+![HUDdy macOS Light in VS Code](screenshots/vscode-huddy-macos-light.png)
+
+![HUDdy macOS Dark in Ghostty](screenshots/ghostty-huddy-macos-dark.png)
+
+![HUDdy macOS Light in Ghostty](screenshots/ghostty-huddy-macos-light.png)
+
+Download from [Releases](https://github.com/davidprush/huddy-themes/releases):
+
+| File | What it is |
+| --- | --- |
+| `huddy-macos-ghostty-1.0.0.tar.gz` | Both Ghostty themes and an installer |
+| `huddy-macos-vscode-1.0.0.tar.gz` | The VS Code extension and an installer |
+| `huddy-macos-theme-1.0.0.vsix` | The VS Code extension alone |
+
+**Ghostty:** unpack and run `zsh install.zsh`. It copies the themes, backs up your config, and adds the line below. By hand, copy [`ghostty/HUDdy-macOS-Dark`](ghostty/HUDdy-macOS-Dark) and [`ghostty/HUDdy-macOS-Light`](ghostty/HUDdy-macOS-Light) to `~/.config/ghostty/themes/` and add the line yourself.
+
+```
+theme = light:HUDdy-macOS-Light,dark:HUDdy-macOS-Dark
+```
+
+**VS Code:** unpack and run `zsh install.zsh follow`. It installs `davidprush.huddy-macos-theme`, backs up `settings.json`, and adds the settings below. Or run `code --install-extension huddy-macos-theme-1.0.0.vsix` and add them yourself.
+
+```json
+"window.autoDetectColorScheme": true,
+"workbench.preferredDarkColorTheme": "HUDdy macOS Dark",
+"workbench.preferredLightColorTheme": "HUDdy macOS Light"
+```
+
+The extension is not on the Marketplace yet. Every colour is listed in the [HUDdy macOS palette](docs/HUDdy-macOS-Palette.md), and the generator is in [`source/macos/`](source/macos/).
 
 ## New in 1.3: HUDdy Slate, complete (still opt-in)
 
@@ -159,11 +195,13 @@ Ghostty and the VS Code integrated terminal use the 24-bit values above. Over ss
 ```
 ghostty/               # Ghostty theme file + LICENSE
 vscode/huddy-theme/    # VS Code extension (davidprush.huddy-theme)
+vscode/huddy-macos-theme/  # VS Code extension (davidprush.huddy-macos-theme)
 obsidian/HUDdy/        # Obsidian community theme
 btop/  bpytop/         # huddy.theme for each
 paste-blocks/          # macOS zsh installers
 screenshots/           # Ghostty, VS Code, Obsidian, btop, bpytop
 source/                # palette + generators
+source/macos/          # HUDdy macOS palette, generator, checks and packaging
 docs/                  # Soft Contrast spec
 docs/design-template/  # App Design Template 1.1
 PALETTE.md             # token table
@@ -171,10 +209,19 @@ PALETTE.md             # token table
 
 ## Contributing
 
-Theme files are generated from [`source/palette.py`](source/palette.py) by [`source/gen.py`](source/gen.py). Edit the palette (or the Soft Contrast spec), regenerate, and check that no theme file contains `#ffffff` and that accents are unchanged. Please keep the four apps in lock-step.
+Theme files are generated from [`source/palette.py`](source/palette.py) by [`source/gen.py`](source/gen.py). Edit the palette (or the Soft Contrast spec), regenerate, and check that no HUDdy or HUDdy Slate file contains `#ffffff` and that accents are unchanged. Please keep the four apps in lock-step.
 
 ```zsh
 python3 source/gen.py    # from the repo root, after reading source/gen.py
+```
+
+HUDdy macOS has its own palette and generator:
+
+```zsh
+python3 source/macos/build.py
+python3 source/macos/check-ghostty.py
+python3 source/macos/check-vscode.py
+bash source/macos/package.sh    # release files, in dist/
 ```
 
 ## License

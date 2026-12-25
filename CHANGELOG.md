@@ -1,3 +1,17 @@
+# HUDdy Themes 1.4 — Changes
+
+Adds **HUDdy macOS Dark and Light 1.0.0**, a matched pair in the macOS system colours that follows the macOS appearance.
+HUDdy stays the default, HUDdy Slate stays opt-in, and none of their theme files changed.
+
+- **Ghostty:** `ghostty/HUDdy-macOS-Dark` and `ghostty/HUDdy-macOS-Light`.
+- **VS Code:** `davidprush.huddy-macos-theme` 1.0.0, one extension with both themes. Not on the Marketplace yet.
+- **Release files:** `huddy-macos-ghostty-1.0.0.tar.gz`, `huddy-macos-vscode-1.0.0.tar.gz` and
+  `huddy-macos-theme-1.0.0.vsix`, with `SHA256SUMS`.
+- **Source:** palette, generator, contrast checks and packaging in `source/macos/`; colours in
+  `docs/HUDdy-macOS-Palette.md`.
+- **Older notes:** private machine and account names removed from the Slate guide, its generator, the Soft Contrast spec,
+  one test comment and one evidence file.
+
 # HUDdy Themes 1.3.1 - Changes (fix round 2)
 
 - **Swap STOP:** the three Slate paste blocks (slate-ghostty.zsh, slate-vscode.zsh, slate-obsidian.zsh) now stop, exit 5,
@@ -99,4 +113,4 @@ Microsoft retires PAT-based `vsce publish` on 1 December 2026. The web upload ne
 
 ## Paste blocks
 
-Working folder is `${TMPDIR:-/tmp}/huddy-themes-1.1`. Pre-check (docked, Ollama, swap) still runs first and is report-only. Existing theme files are backed up before overwrite. Decode remains `base64 -D`. No `/Volumes/Work` and no `~/Desktop`.
+Working folder is `${TMPDIR:-/tmp}/huddy-themes-1.1`. Pre-check (docked, Ollama, swap) still runs first and is report-only. Existing theme files are backed up before overwrite. Decode remains `base64 -D`. No fixed volume path and no `~/Desktop`.

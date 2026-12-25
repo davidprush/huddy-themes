@@ -1,6 +1,6 @@
 # HUDdy Themes 1.3: HUDdy Slate Install and Publish Guide
 
-*Built and checked on BotMachine on Tue Dec 1, 2026, early afternoon ET. Palette: Ops-Brief-S24-HUDdy-Slate.md section 2 (accent `#78c8dc`, background `#090e18`, body `#d9e4f1`, dark `#090e18` text on the accent, no `#ffffff`). HUDdy Themes 1.3 completes the HUDdy Slate family the way HUDdy was done. Every HUDdy file is byte-identical to 1.2.*
+*Built and checked on the build Mac on Tue Dec 1, 2026, early afternoon ET. Palette: Ops-Brief-S24-HUDdy-Slate.md section 2 (accent `#78c8dc`, background `#090e18`, body `#d9e4f1`, dark `#090e18` text on the accent, no `#ffffff`). HUDdy Themes 1.3 completes the HUDdy Slate family the way HUDdy was done. Every HUDdy file is byte-identical to 1.2.*
 
 **HUDdy Slate is opt-in, everywhere.** None of these blocks selects it. Each one installs the files, proves your active theme did not change, and prints one line telling you how to switch if you want to. HUDdy stays the default.
 
@@ -10,7 +10,7 @@
 | **VS Code** | `davidprush.huddy-slate-theme` 1.3.0, a separate Marketplace-ready extension with its own icon, README, MIT license and CHANGELOG. Selected rows, the Command Palette and menus use dark text on the accent. | installed from the pack's `.vsix` with `code --install-extension`; a copy is kept in `~/.config/huddy-themes/1.3/` for the Marketplace upload | Packaged with `@vscode/vsce` 4.1.1; installed into VS Code 1.148.0 with a throwaway home; real screenshots (editor and explorer, and the Command Palette) |
 | **Obsidian** | `HUDdy Slate` community-format theme (`manifest.json` + `theme.css`), dark mode, plus `versions.json`, README, LICENSE and a 512x288 `screenshot.png` | `<vault>/.obsidian/themes/HUDdy Slate/`; `appearance.json` (your `cssTheme`) is not touched, proven by checksum | Loaded in Obsidian 1.15.1 with a throwaway vault; real screenshot (active file, callout, checkboxes, code, tag) |
 
-Screenshots are in `screenshots/` (`ghostty-huddy-slate.png`, `vscode-huddy-slate.png`, `vscode-huddy-slate-palette.png`, `obsidian-huddy-slate.png`). Every block was pasted into an interactive zsh on BotMachine with throwaway home folders: fresh, again, a missing zip, a file that is not a zip, and two kinds of tampered zip. The test is `paste-blocks/test-slate-blocks.zsh`.
+Screenshots are in `screenshots/` (`ghostty-huddy-slate.png`, `vscode-huddy-slate.png`, `vscode-huddy-slate-palette.png`, `obsidian-huddy-slate.png`). Every block was pasted into an interactive zsh on the build Mac with throwaway home folders: fresh, again, a missing zip, a file that is not a zip, and two kinds of tampered zip. The test is `paste-blocks/test-slate-blocks.zsh`.
 
 ---
 
@@ -436,7 +436,7 @@ No Slate file contains `#ffffff`, and every colour is a palette colour or within
 ## Caveats
 
 - **HUDdy Slate is dark only.** No light variant is included.
-- **The screenshots were taken with the app windows in the background** (nobody is at BotMachine's keyboard). In VS Code that's why the explorer's selected row shows the selection tint, not the accent; the Command Palette shot shows the focused accent row with dark text. In Ghostty the cursor is drawn as an outline for the same reason.
-- **VS Code and Obsidian ran from their official downloads in a scratch folder** with throwaway profiles (`--user-data-dir`), because neither is installed in BotMachine's Applications folder.
+- **The screenshots were taken with the app windows in the background** (nobody is at the build Mac's keyboard). In VS Code that's why the explorer's selected row shows the selection tint, not the accent; the Command Palette shot shows the focused accent row with dark text. In Ghostty the cursor is drawn as an outline for the same reason.
+- **VS Code and Obsidian ran from their official downloads in a scratch folder** with throwaway profiles (`--user-data-dir`), because neither is installed in the build Mac's Applications folder.
 - **The `.vsix` copy in `~/.config/huddy-themes/1.3/` is kept on purpose** for the Marketplace upload. Delete it when you no longer need it.
 - **ANSI black is the Slate disabled grey `#2e3744`,** not the background, so text printed in "black" stays faintly visible.

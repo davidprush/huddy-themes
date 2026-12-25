@@ -11,7 +11,7 @@ ok() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1  
 # paste: like pasting into an interactive zsh in Ghostty, with a throwaway HOME and its own TMPDIR
 paste() { local h=$1 blk=$2; shift 2; env -i HOME=$h TMPDIR=$h/tmp/ PATH=/usr/bin:/bin:/usr/sbin:/sbin USER=$USER LOGNAME=$USER "$@" /bin/zsh -f -i -o interactivecomments < $blk 2>&1; }
 newhome() { mkdir -p $T/$1/tmp $T/$1/Downloads; [[ ${2:-zip} == zip ]] && cp $ZIP $T/$1/Downloads/huddy-themes-1.3.zip; echo $T/$1; }
-# Swap: BotMachine may carry residual swap, so the paste runs use test copies of the blocks in which the one
+# Swap: the build Mac may carry residual swap, so the paste runs use test copies of the blocks in which the one
 # "/usr/sbin/sysctl -n vm.swapusage" call reads a stub. The shipped blocks have no override (no variable, no PATH lookup:
 # the absolute path is used), so nothing can hide real swap in normal use; the last swap test runs a shipped block as is.
 SB=$T/stub-blocks; mkdir -p $T/bin $SB

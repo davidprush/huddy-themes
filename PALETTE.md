@@ -1,5 +1,7 @@
 # HUDdy palette (HUDdy Themes 1.1)
 
+HUDdy macOS Dark and Light use a separate palette: see [docs/HUDdy-macOS-Palette.md](docs/HUDdy-macOS-Palette.md).
+
 Source of truth: [HUDdy Soft Contrast Spec 1.0](docs/HUDdy-Soft-Contrast-Spec-1.0.md) (sha256 `8626a226adcd441356bd87a21b5db5a5e345997084d33602a7e440978686e5f9`). These are the HUDdy Themes 1.0 tokens with lifted near-black backgrounds, body text capped at the web body colour, and ink-high / ANSI 15 / selection text capped at the web headline colour. Accents, status colours and decorative derived tokens are unchanged. Every theme in this pack is generated from these values by one script, so they match exactly.
 
 | Role | 1.0 | 1.1 | Notes |

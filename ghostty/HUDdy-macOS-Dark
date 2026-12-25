@@ -1,0 +1,25 @@
+# HUDdy macOS Dark for Ghostty 1.0.0. MIT, David P. Rush.
+# Follow macOS with: theme = light:HUDdy-macOS-Light,dark:HUDdy-macOS-Dark
+palette = 0=#323234
+palette = 1=#ff453a
+palette = 2=#30d158
+palette = 3=#ffd60a
+palette = 4=#0a84ff
+palette = 5=#bf5af2
+palette = 6=#64d2ff
+palette = 7=#b8b8bd
+palette = 8=#98989d
+palette = 9=#ffa099
+palette = 10=#4fdc78
+palette = 11=#ffe566
+palette = 12=#8ec7ff
+palette = 13=#e2b4fb
+palette = 14=#7fdcff
+palette = 15=#f5f5f7
+background = #1e1e1e
+foreground = #f5f5f7
+cursor-color = #0a84ff
+cursor-text = #1e1e1e
+selection-background = #0a3a6b
+selection-foreground = #f5f5f7
+split-divider-color = #545458

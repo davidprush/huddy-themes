@@ -1,0 +1,54 @@
+{
+  "name": "huddy-macos-theme",
+  "publisher": "davidprush",
+  "displayName": "HUDdy macOS",
+  "description": "HUDdy macOS Dark and Light: a matched pair of themes in the macOS system colours that follows your Mac's appearance",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "David P. Rush"
+  },
+  "homepage": "https://davidprush.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidprush/huddy-themes.git",
+    "directory": "vscode/huddy-macos-theme"
+  },
+  "icon": "icon-huddy-macos.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "light theme",
+    "macos",
+    "system",
+    "huddy",
+    "color theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "HUDdy macOS Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/HUDdy-macOS-Dark-color-theme.json"
+      },
+      {
+        "label": "HUDdy macOS Light",
+        "uiTheme": "vs",
+        "path": "./themes/HUDdy-macOS-Light-color-theme.json"
+      }
+    ]
+  },
+  "bugs": {
+    "url": "https://github.com/davidprush/huddy-themes/issues"
+  }
+}

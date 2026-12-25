@@ -1,6 +1,6 @@
 # HUDdy Soft Contrast Spec 1.0
 
-**Written:** Tuesday, November 24, 2026, about 4:45 PM ET, by Brainstorm (Stage 0 of the approved HUDdy Soft Contrast plan; David approved it at t140u).
+**Written:** Tuesday, November 24, 2026, about 4:45 PM ET (Stage 0 of the approved HUDdy Soft Contrast plan; David approved it at t140u).
 **Applies to:** the `HUDdy` theme in NuzeHub TUI, Dirlume and SSHush, and the HUDdy themes for Ghostty, btop/bpytop, Obsidian and VS Code.
 **Goes into:** App Design Template 1.1 (§2.1 HUD column, the new §2.5 selection rule, and checks V14–V15).
 **Does not change:** any hue, the accent colours, GitHub Dark's palette, the 256/16-colour fallback maps, or any app behaviour.
